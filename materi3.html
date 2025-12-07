@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>Materi - Civic Domain</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0.02)), 
+                        url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"%3E%3Crect fill="%23f8f6f3" width="1200" height="800"/%3E%3Cpath fill="%23e8e6e3" d="M0 400 Q300 350 600 400 T1200 400 V800 H0 Z"/%3E%3C/svg%3E');
+            background-attachment: fixed;
+            background-size: cover;
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR STYLING */
+        .navbar {
+            background: rgba(0, 0, 0, 0.8) !important;
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(0, 0, 0, 0.95) !important;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #fff !important;
+        }
+
+        .nav-link {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 400;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.8) !important;
+        }
+
+        .nav-link:hover {
+            color: #fff !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            color: #fff !important;
+        }
+
+        .dropdown-menu {
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        .dropdown-item {
+            color: rgba(255, 255, 255, 0.8) !important;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff !important;
+        }
+
+        /* HERO SECTION */
+        .hero-section {
+            min-height: 40vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 120px 20px 60px;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: #333;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #7a6855;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+            color: #5a5a5a;
+        }
+
+        /* MATERI SECTION */
+        .materi-section {
+            padding: 60px 20px 100px;
+        }
+
+        .materi-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pertemuan-block {
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .pertemuan-block.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pertemuan-header {
+            background: linear-gradient(135deg, #7a6855 0%, #5a4a3a 100%);
+            padding: 30px 40px;
+            border-radius: 20px 20px 0 0;
+            color: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .pertemuan-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .pertemuan-desc {
+            margin: 10px 0 0;
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            background: white;
+            border-radius: 0 0 20px 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .resource-card {
+            padding: 40px 30px;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+            border-right: 1px solid #f0f0f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resource-card:last-child {
+            border-right: none;
+        }
+
+        .resource-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(122, 104, 85, 0.05) 0%, rgba(90, 74, 58, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .resource-card:hover::before {
+            opacity: 1;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            z-index: 1;
+        }
+
+        .resource-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #7a6855 0%, #5a4a3a 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .resource-card:hover .resource-icon {
+            transform: rotateY(360deg);
+            box-shadow: 0 10px 30px rgba(122, 104, 85, 0.4);
+        }
+
+        .youtube-icon {
+            background: linear-gradient(135deg, #FF0000 0%, #CC0000 100%);
+        }
+
+        .scratch-icon {
+            background: linear-gradient(135deg, #FFA500 0%, #FF8C00 100%);
+        }
+
+        .drive-icon {
+            background: linear-gradient(135deg, #4285F4 0%, #1967D2 100%);
+        }
+
+        .resource-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .resource-desc {
+            font-size: 0.9rem;
+            color: #888;
+            line-height: 1.6;
+        }
+
+        .resource-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(122, 104, 85, 0.1);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: #7a6855;
+            margin-top: 15px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .resources-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .resource-card:nth-child(2) {
+                border-right: none;
+            }
+
+            .resource-card:nth-child(3) {
+                grid-column: 1 / -1;
+                border-right: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .pertemuan-header {
+                padding: 25px 30px;
+            }
+
+            .pertemuan-title {
+                font-size: 1.6rem;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .resource-card {
+                border-right: none;
+                border-bottom: 1px solid #f0f0f0;
+            }
+
+            .resource-card:last-child {
+                border-bottom: none;
+            }
+
+            .navbar-brand {
+                font-size: 1.4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .pertemuan-header {
+                padding: 20px 25px;
+            }
+
+            .pertemuan-title {
+                font-size: 1.4rem;
+            }
+
+            .resource-card {
+                padding: 30px 20px;
+            }
+
+            .resource-icon {
+                width: 70px;
+                height: 70px;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">Civic Domain</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tugas.html">Tugas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="evaluasi.html">Evaluasi</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">
+                            Materi
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="materi1.html">Materi Pertemuan 1</a></li>
+                            <li><a class="dropdown-item" href="materi2.html">Materi Pertemuan 2</a></li>
+                            <li><a class="dropdown-item" href="materi3.html">Materi Pertemuan 3</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Materi Pembelajaran</h1>
+            <p class="hero-subtitle">Akses video pembelajaran, aktivitas interaktif, dan dokumen pendukung untuk setiap pertemuan</p>
+        </div>
+    </section>
+
+    <!-- MATERI SECTION -->
+    <section class="materi-section">
+        <div class="materi-container">
+
+            <!-- PERTEMUAN 1 -->
+            <div class="pertemuan-block" id="pertemuan1">
+                <div class="pertemuan-header">
+                    <h2 class="pertemuan-title">📚 Pertemuan 3</h2>
+                    <p class="pertemuan-desc">Pengenalan Pendidikan Kewarganegaraan</p>
+                </div>
+                <div class="resources-grid">
+                    <a href="https://www.youtube.com" target="_blank" class="resource-card">
+                        <div class="resource-icon youtube-icon">▶</div>
+                        <h3 class="resource-name">Video Pembelajaran</h3>
+                        <p class="resource-desc">Tonton video materi lengkap di YouTube</p>
+                        <span class="resource-badge">YOUTUBE</span>
+                    </a>
+                    <a href="https://scratch.mit.edu" target="_blank" class="resource-card">
+                        <div class="resource-icon scratch-icon">🎮</div>
+                        <h3 class="resource-name">Aktivitas Interaktif</h3>
+                        <p class="resource-desc">Belajar sambil bermain dengan Scratch</p>
+                        <span class="resource-badge">SCRATCH</span>
+                    </a>
+                    <a href="https://drive.google.com" target="_blank" class="resource-card">
+                        <div class="resource-icon drive-icon">📄</div>
+                        <h3 class="resource-name">Materi & Dokumen</h3>
+                        <p class="resource-desc">Download file dan materi tambahan</p>
+                        <span class="resource-badge">GOOGLE DRIVE</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO"
+        crossorigin="anonymous"></script>
+
+    <script>
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.pertemuan-block').forEach(block => {
+            observer.observe(block);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for dropdown links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
